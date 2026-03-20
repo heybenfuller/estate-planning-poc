@@ -1,0 +1,27 @@
+{
+  "_comment": "Edit this file to configure the app. Restart the server after changes.",
+
+  "password": "lawfirm2024",
+
+  "email": {
+    "enabled": true,
+    "to": "gfuller@ggfltd.com",
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "smtp_user": "YOUR_GMAIL_ADDRESS@gmail.com",
+    "smtp_pass": "YOUR_GMAIL_APP_PASSWORD",
+    "from_name": "Estate Planning Intake"
+  },
+
+  "pricing": {
+    "show": true,
+    "items": [
+      { "label": "Last Will & Testament",        "price": 299  },
+      { "label": "Revocable Living Trust",        "price": 599  },
+      { "label": "Durable Power of Attorney",     "price": 149  },
+      { "label": "Advance Healthcare Directive",  "price": 149  },
+      { "label": "Complete Package (all four)",   "price": 899  }
+    ],
+    "disclaimer": "Fees are estimates. Final pricing determined at attorney consultation."
+  }
+}

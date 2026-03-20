@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estate Planning — Nevada</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:    #1468c8;
+    --blue-dk: #0f52a0;
+    --green:   #1a7f4b;
+    --bg:      #f0f4f9;
+    --card:    #ffffff;
+    --text:    #1a1a2e;
+    --muted:   #5a6478;
+    --border:  #dde3ee;
+    --danger:  #c0392b;
+    --radius:  14px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    font-size: 17px;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Top bar ── */
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-logo {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -.01em;
+  }
+  .topbar-logo span { color: var(--muted); font-weight: 400; font-size: .9rem; }
+  .topbar-secure {
+    font-size: .8rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── Stepper ── */
+  .stepper {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 64px;
+    z-index: 99;
+    padding: 0 40px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .stepper::-webkit-scrollbar { display: none; }
+  .stepper-inner {
+    display: flex;
+    align-items: center;
+    min-width: max-content;
+    height: 56px;
+    gap: 0;
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px;
+    cursor: default;
+    opacity: .4;
+    transition: opacity .2s;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .step-item.reachable { cursor: pointer; }
+  .step-item.reachable:hover { opacity: .75; }
+  .step-item.active  { opacity: 1; cursor: default; }
+  .step-item.complete { opacity: .75; cursor: pointer; }
+  .step-item.complete:hover { opacity: 1; }
+
+  .step-bubble {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .step-item.active .step-bubble {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .step-item.complete .step-bubble {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .step-label {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .step-item.active   .step-label { color: var(--blue); }
+  .step-item.complete .step-label { color: var(--green); }
+
+  .step-connector {
+    width: 28px;
+    height: 2px;
+    background: var(--border);
+    flex-shrink: 0;
+    margin: 0 4px;
+    border-radius: 2px;
+    transition: background .3s;
+  }
+  .step-connector.done { background: var(--green); }
+
+  /* ── Main layout ── */
+  .wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 52px 32px 100px;
+  }
+  @media (max-width: 860px) {
+    .wrapper { max-width: 100%; padding: 36px 20px 80px; }
+    .topbar  { padding: 0 20px; }
+    .stepper { padding: 0 16px; }
+  }
+
+  /* ── Back link ── */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--blue);
+    font-size: .9rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    margin-bottom: 28px;
+    text-decoration: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+  }
+  .back-btn.visible { opacity: 1; pointer-events: auto; }
+  .back-btn:hover { color: var(--blue-dk); }
+
+  /* ── Screen card ── */
+  .screen {
+    display: none;
+    animation: slideIn .3s ease;
+  }
+  .screen.active { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(32px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideBack {
+    from { opacity: 0; transform: translateX(-32px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .screen.going-back { animation: slideBack .3s ease; }
+
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 56px 56px 48px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+    border: 1px solid rgba(221,227,238,.6);
+  }
+  @media (max-width: 600px) {
+    .card { padding: 32px 24px 28px; border-radius: 14px; }
+  }
+
+  /* ── Question ── */
+  .q-step {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .q-title {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 14px;
+    letter-spacing: -.02em;
+  }
+  .q-hint {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  /* ── Inputs ── */
+  .field { margin-bottom: 22px; }
+  .field label {
+    display: block;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 15px 18px;
+    border: 2px solid var(--border);
+    border-radius: 11px;
+    font-size: 1rem;
+    color: var(--text);
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+    font-family: inherit;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(20,104,200,.1);
+  }
+  .field input.err { border-color: var(--danger); }
+  .field .err-msg { color: var(--danger); font-size: .8rem; margin-top: 4px; }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235a6478' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 44px; }
+
+  /* ── Date picker ── */
+  .date-picker { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 10px; }
+  .date-picker select { padding: 13px 36px 13px 14px; }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+  /* ── Choice cards (radio/checkbox) ── */
+  .choices { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+  .choices.horizontal { flex-direction: row; flex-wrap: wrap; }
+
+  .choice-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    user-select: none;
+  }
+  .choice-card:hover { border-color: var(--blue); background: #f5f8fd; }
+  .choice-card.selected { border-color: var(--blue); background: #eef4fd; }
+  .choices.horizontal .choice-card { flex: 1; min-width: 120px; }
+
+  .choice-card input[type=radio],
+  .choice-card input[type=checkbox] { display: none; }
+
+  .choice-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: border-color .15s, background .15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .choice-card.selected .choice-dot {
+    border-color: var(--blue);
+    background: var(--blue);
+  }
+  .choice-dot::after {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: white;
+    display: none;
+  }
+  .choice-card.selected .choice-dot::after { display: block; }
+
+  .choice-box {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: border-color .15s, background .15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .choice-card.selected .choice-box { border-color: var(--blue); background: var(--blue); }
+  .choice-box::after {
+    content: '';
+    width: 11px; height: 7px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) translateY(-2px);
+    display: none;
+  }
+  .choice-card.selected .choice-box::after { display: block; }
+
+  .choice-text strong { display: block; font-size: 1.05rem; font-weight: 600; color: var(--text); }
+  .choice-text small { display: block; font-size: .9rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+  /* ── Dynamic rows ── */
+  .dyn-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+  .dyn-row {
+    background: #f7f9fc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    position: relative;
+  }
+  .dyn-row .remove {
+    position: absolute; top: 10px; right: 10px;
+    background: none; border: none; cursor: pointer;
+    color: #aab; font-size: 1.1rem; line-height: 1;
+    padding: 4px;
+  }
+  .dyn-row .remove:hover { color: var(--danger); }
+  .add-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 2px dashed var(--border);
+    background: none;
+    border-radius: 11px;
+    padding: 14px 20px;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--blue);
+    cursor: pointer;
+    width: 100%;
+    justify-content: center;
+    transition: border-color .15s, background .15s;
+    font-family: inherit;
+  }
+  .add-btn:hover { border-color: var(--blue); background: #f5f8fd; }
+
+  /* ── Continue button ── */
+  .continue-btn {
+    display: block;
+    width: 100%;
+    margin-top: 36px;
+    padding: 18px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 13px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    letter-spacing: .01em;
+  }
+  .continue-btn:hover { background: var(--blue-dk); }
+  .continue-btn:active { transform: scale(.98); }
+  .continue-btn.green { background: var(--green); }
+  .continue-btn.green:hover { background: #145f39; }
+  .continue-btn:disabled { background: #b0bec5; cursor: not-allowed; transform: none; }
+
+  /* ── Beneficiary section ── */
+  .beneficiary-section-label {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--text);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .quickpick-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: #eef4fd;
+    border: 2px solid var(--blue);
+    border-radius: 13px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: background .15s;
+  }
+  .quickpick-btn:hover { background: #deeaf9; }
+
+  /* ── Product cards ── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 600px) {
+    .product-grid { grid-template-columns: 1fr; }
+  }
+  .product-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    position: relative;
+    background: #fff;
+  }
+  .product-card:hover { border-color: #b0c4e8; }
+  .product-card.in-cart {
+    border-color: var(--blue);
+    background: #f5f9ff;
+    box-shadow: 0 0 0 3px rgba(20,104,200,.1);
+  }
+  .product-icon {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+  .product-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .product-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .product-market {
+    font-size: .75rem;
+    color: #aab;
+  }
+  .product-market s { color: #aab; }
+  .product-price {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--blue);
+  }
+  .product-desc {
+    font-size: .82rem;
+    color: var(--muted);
+    line-height: 1.5;
+    flex: 1;
+    margin-bottom: 16px;
+  }
+  .product-toggle {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--blue);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+  }
+  .product-toggle:hover { border-color: var(--blue); background: #f5f8fd; }
+  .product-card.in-cart .product-toggle {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .product-card.in-cart .product-toggle:hover {
+    background: var(--blue-dk);
+    border-color: var(--blue-dk);
+  }
+
+  /* Bundle banner */
+  .bundle-banner {
+    border: 2px solid var(--green);
+    border-radius: 16px;
+    padding: 22px 26px;
+    background: linear-gradient(135deg, #f0faf4 0%, #e8f5ee 100%);
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: box-shadow .2s;
+  }
+  .bundle-banner:hover { box-shadow: 0 0 0 3px rgba(26,127,75,.12); }
+  .bundle-banner.active {
+    box-shadow: 0 0 0 3px rgba(26,127,75,.15);
+    border-color: var(--green);
+  }
+  .pkg-badge {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #eef4fd;
+    color: var(--blue);
+    vertical-align: middle;
+  }
+
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #f7f9fc;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .cart-total-label { font-size: .9rem; font-weight: 600; color: var(--muted); }
+  .cart-total-price { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+  .cart-total-savings { font-size: .8rem; font-weight: 600; color: var(--green); }
+
+  /* ── Quiz — full page ── */
+  .quiz-progress-wrap { margin-bottom: 36px; }
+  .quiz-progress-track { height: 5px; background: var(--border); border-radius: 3px; margin-bottom: 10px; }
+  .quiz-progress-fill { height: 100%; width: 0%; background: var(--blue); border-radius: 3px; transition: width .35s ease; }
+  .quiz-progress-label { font-size: .78rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .quiz-q-big { font-size: 1.5rem; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 28px; }
+  .quiz-opts-full { display: flex; flex-direction: column; gap: 11px; }
+  .quiz-opt-big {
+    width: 100%; padding: 18px 22px; text-align: left;
+    font-size: 1.02rem; font-weight: 500; font-family: inherit;
+    background: #fff; border: 2px solid var(--border); border-radius: var(--radius);
+    cursor: pointer; color: var(--text); transition: border-color .15s, background .15s, transform .1s;
+  }
+  .quiz-opt-big:hover { border-color: var(--blue); background: #f0f6ff; transform: translateX(3px); }
+  .quiz-opt-big:active { transform: translateX(1px); }
+
+  /* ── Results phase ── */
+  .rec-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 30px; padding-bottom: 24px; border-bottom: 2px solid var(--border); }
+  .rec-check { width: 44px; height: 44px; background: var(--green); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 800; flex-shrink: 0; margin-top: 2px; }
+  .rec-headline { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
+  .rec-subline { font-size: .9rem; color: var(--muted); }
+  .rec-doc-card { display: flex; gap: 16px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--border); transition: opacity .2s; }
+  .rec-doc-card:last-child { border-bottom: none; }
+  .rec-doc-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 1px; }
+  .rec-doc-name { font-size: 1.02rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .rec-doc-reasons { display: flex; flex-direction: column; gap: 6px; }
+  .rec-doc-reason { font-size: .86rem; color: var(--muted); line-height: 1.5; padding-left: 14px; position: relative; }
+  .rec-doc-reason::before { content: '•'; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+
+  /* ── Customize chips ── */
+  .customize-section { margin-top: 28px; padding: 18px 20px; background: #f7f9fc; border-radius: var(--radius); border: 1px solid var(--border); }
+  .customize-label { font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+  .customize-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .customize-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1.5px solid var(--green); background: #e8f5ee; color: var(--green);
+    font-size: .82rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    transition: all .15s;
+  }
+  .customize-chip .chip-x { font-size: .72rem; opacity: .65; margin-left: 2px; }
+  .customize-chip.removed { border-color: var(--border); background: #fff; color: var(--muted); text-decoration: line-through; opacity: .7; }
+  .customize-chip.removed .chip-x { display: none; }
+  .customize-chip.removed::after { content: ' (tap to re-add)'; font-weight: 400; font-size: .72rem; text-decoration: none; display: inline; }
+  .customize-note { font-size: .76rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── Plan price bar ── */
+  .plan-price-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding: 18px 22px; background: var(--text); color: #fff; border-radius: var(--radius); }
+  .plan-price-left {}
+  .plan-price-label { font-size: .82rem; font-weight: 500; opacity: .7; margin-bottom: 2px; }
+  .plan-price-docs { font-size: .78rem; opacity: .5; }
+  .plan-price-amount { font-size: 1.5rem; font-weight: 800; }
+  .plan-price-savings { font-size: .75rem; color: #7ee8a2; margin-top: 3px; }
+
+  /* ── Review ── */
+  .review-group { margin-bottom: 20px; }
+  .review-group h4 {
+    font-size: .75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--blue); margin-bottom: 10px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  }
+  .review-row { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; gap: 12px; }
+  .review-row .rk { font-size: .9rem; color: var(--muted); flex-shrink: 0; }
+  .review-row .rv { font-size: .9rem; font-weight: 600; color: var(--text); text-align: right; }
+
+  /* ── Result ── */
+  .result-box {
+    border: 2px solid #1a7f4b;
+    border-radius: 12px;
+    padding: 24px;
+    background: #f0faf5;
+    margin-bottom: 20px;
+  }
+  .result-box h3 { color: var(--green); font-size: 1.1rem; margin-bottom: 16px; }
+  .dl-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: .95rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-bottom: 10px;
+    border: none;
+    transition: background .15s;
+  }
+  .dl-btn.primary { background: var(--blue); color: #fff; }
+  .dl-btn.primary:hover { background: var(--blue-dk); }
+  .dl-btn.outline { background: #fff; color: var(--blue); border: 2px solid var(--blue); }
+  .dl-btn.outline:hover { background: #f5f8fd; }
+
+  .error-box {
+    border: 2px solid var(--danger);
+    border-radius: 12px;
+    padding: 20px;
+    background: #fdf5f5;
+    color: var(--danger);
+    font-size: .9rem;
+  }
+
+  /* ── Disclaimer ── */
+  .disclaimer {
+    font-size: .78rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">⚖️ Estate Planning <span>— Nevada Intake</span></div>
+  <div class="topbar-secure">🔒 Confidential &amp; Secure</div>
+</div>
+<div class="stepper" id="stepper">
+  <div class="stepper-inner" id="stepperInner">
+    <!-- populated by JS -->
+  </div>
+</div>
+
+<div class="wrapper">
+  <button class="back-btn" id="backBtn" onclick="go(-1)">← Back</button>
+
+  <form id="intakeForm">
+
+  <!-- ═══════════════════════════════════════════════════════
+       S0 · Welcome + Document & Package Selection (combined)
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen active" id="s0">
+    <div class="card">
+
+      <!-- ══ QUIZ PHASE ══ -->
+      <div id="quiz-phase">
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <div class="quiz-progress-label" id="quiz-progress-label">Question 1 of 4</div>
+        </div>
+
+        <div id="quiz-intro">
+          <div class="q-title" style="margin-bottom:10px">Let's find out what you need.</div>
+          <div class="q-hint" style="margin-bottom:32px">Answer 4 quick questions — we'll build a personalized recommendation and explain exactly why each document matters for your situation.</div>
+        </div>
+
+        <div id="quiz-step-0" class="quiz-step-full">
+          <div class="quiz-q-big">Do you own a home or any other real estate?</div>
+          <div class="quiz-opts-full">
+            <button type="button" class="quiz-opt-big" onclick="quizAnswer(0,'yes')">Yes, I own property</button>
+            <button type="button" class="quiz-opt-big" onclick="quizAnswer(0,'no')">No, I don't own real estate</button>
+          </div>
+        </div>
+
+        <div id="quiz-step-1" class="quiz-step-full" style="display:none">
+          <div class="quiz-q-big">Are you married or do you have a domestic partner?</div>
+          <div class="quiz-opts-full">
+            <button type="button" class="quiz-opt-big" onclick="quizAnswer(1,'yes')">Yes</button>
+            <button type="button" class="quiz-opt-big" onclick="quizAnswer(1,'no')">No</button>
+          </div>
+        </div>
+
+        <div id="quiz-step-2" class="quiz-step-full" style="display:none">
+          <div class="quiz-q-big">Do you have any children under 18?</div>
+          <div class="quiz-opts-full">
+            <button type="button" class="quiz-opt-big" onclick="quizAnswer(2,'yes')">Yes, I have minor children</button>
+            <button type="button" class="quiz-opt-big" onclick="quizAnswer(2,'no')">No</button>
+          </div>
+        </div>
+
+        <div id="quiz-step-3" class="quiz-step-full" style="display:none">
+          <div class="quiz-q-big">What concerns you most?</div>
+          <div class="quiz-opts-full">
+            <button type="button" class="quiz-opt-big" onclick="quizAnswer(3,'probate')">Avoiding probate court</button>
+            <button type="button" class="quiz-opt-big" onclick="quizAnswer(3,'family')">Making sure my family is protected</button>
+            <button type="button" class="quiz-opt-big" onclick="quizAnswer(3,'incapacity')">Someone handling my affairs if I can't</button>
+            <button type="button" class="quiz-opt-big" onclick="quizAnswer(3,'all')">All of the above</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ RESULTS PHASE ══ -->
+      <div id="results-phase" style="display:none">
+
+        <div class="rec-header">
+          <div class="rec-check">✓</div>
+          <div>
+            <div class="rec-headline" id="rec-headline"></div>
+            <div class="rec-subline">Based on your answers, here's what you need and why:</div>
+          </div>
+        </div>
+
+        <div id="rec-doc-list"></div>
+
+        <!-- Hidden checkboxes used by shouldShow() and form submission -->
+        <input type="checkbox" name="doc_will"       id="chk_will"       style="display:none">
+        <input type="checkbox" name="doc_trust"      id="chk_trust"      style="display:none">
+        <input type="checkbox" name="doc_poa"        id="chk_poa"        style="display:none">
+        <input type="checkbox" name="doc_healthcare" id="chk_healthcare" style="display:none">
+
+        <!-- Small adjust section -->
+        <div class="customize-section">
+          <div class="customize-label">Remove a document from your plan</div>
+          <div class="customize-chips" id="customize-chips"></div>
+          <div class="customize-note">Your attorney can advise on any adjustments at your consultation.</div>
+        </div>
+
+        <!-- Price summary -->
+        <div class="plan-price-bar" id="plan-price-bar"></div>
+
+        <p style="font-size:.72rem;color:var(--muted);margin-top:10px;margin-bottom:22px">Fees are estimates. Final pricing confirmed at your attorney consultation.</p>
+
+        <button type="button" class="continue-btn" onclick="go(1)">This looks right — begin intake →</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- S1 is removed — docs and pricing are now part of S0 -->
+  <div class="screen" id="s1" style="display:none!important"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S2 · Full legal name
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s2">
+    <div class="card">
+      <div class="q-step">About you</div>
+      <div class="q-title">What is your full legal name?</div>
+      <div class="q-hint">We need your exact legal name — the one on your driver's license or passport. This will appear on all your legal documents, so spelling matters.</div>
+      <div class="row-3">
+        <div class="field"><label>First name</label><input type="text" name="first_name" id="first_name" placeholder="Robert" required></div>
+        <div class="field"><label>Middle name</label><input type="text" name="middle_name" placeholder="James"></div>
+        <div class="field"><label>Last name</label><input type="text" name="last_name" id="last_name" placeholder="Smith" required></div>
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S3 · Date of birth
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s3">
+    <div class="card">
+      <div class="q-step">About you</div>
+      <div class="q-title">What is your date of birth?</div>
+      <div class="q-hint">Your date of birth is required on all Nevada estate planning documents and helps confirm you're of legal age to execute them.</div>
+      <div class="field">
+        <label>Date of birth</label>
+        <div class="date-picker" id="dob-picker">
+          <select id="dob_month" onchange="syncDate('dob')"><option value="">Month</option></select>
+          <select id="dob_day" onchange="syncDate('dob')"><option value="">Day</option></select>
+          <select id="dob_year" onchange="syncDate('dob')"><option value="">Year</option></select>
+        </div>
+        <input type="hidden" name="dob" id="dob" required>
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S4 · Address
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s4">
+    <div class="card">
+      <div class="q-step">About you</div>
+      <div class="q-title">What is your home address?</div>
+      <div class="q-hint">Your county of residence determines which Nevada court has jurisdiction over your estate. Clark County (Las Vegas) and Washoe County (Reno) are the most common.</div>
+      <div class="field"><label>Street address</label><input type="text" name="address" placeholder="4821 Desert Willow Drive" required></div>
+      <div class="row-2">
+        <div class="field"><label>City</label><input type="text" name="city" placeholder="Las Vegas" required></div>
+        <div class="field"><label>ZIP code</label><input type="text" name="zip" placeholder="89101"></div>
+      </div>
+      <div class="field">
+        <label>County</label>
+        <select name="county" required>
+          <option value="">Select your county…</option>
+          <option>Carson City</option><option>Churchill</option><option selected>Clark</option>
+          <option>Douglas</option><option>Elko</option><option>Esmeralda</option>
+          <option>Eureka</option><option>Humboldt</option><option>Lander</option>
+          <option>Lincoln</option><option>Lyon</option><option>Mineral</option>
+          <option>Nye</option><option>Pershing</option><option>Storey</option>
+          <option>Washoe</option><option>White Pine</option>
+        </select>
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S5 · Contact info
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s5">
+    <div class="card">
+      <div class="q-step">About you</div>
+      <div class="q-title">How can we reach you?</div>
+      <div class="q-hint">Your attorney's office will use this to follow up after reviewing your documents. This information stays within the firm.</div>
+      <div class="field"><label>Phone number</label><input type="tel" name="phone" placeholder="702-555-1234"></div>
+      <div class="field"><label>Email address</label><input type="email" name="email" placeholder="you@example.com"></div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S6 · Marital status
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s6">
+    <div class="card">
+      <div class="q-step">Your family</div>
+      <div class="q-title">What is your marital status?</div>
+      <div class="q-hint">This affects how your assets are titled and distributed. Nevada is a community property state, which means assets acquired during marriage are generally owned equally by both spouses.</div>
+      <div class="choices horizontal">
+        <label class="choice-card" onclick="selectRadio(this,'marital_status','single'); toggleSpouse('single')">
+          <input type="radio" name="marital_status" value="single">
+          <div class="choice-dot"></div>
+          <div class="choice-text"><strong>Single</strong></div>
+        </label>
+        <label class="choice-card" onclick="selectRadio(this,'marital_status','married'); toggleSpouse('married')">
+          <input type="radio" name="marital_status" value="married">
+          <div class="choice-dot"></div>
+          <div class="choice-text"><strong>Married</strong></div>
+        </label>
+        <label class="choice-card" onclick="selectRadio(this,'marital_status','divorced'); toggleSpouse('divorced')">
+          <input type="radio" name="marital_status" value="divorced">
+          <div class="choice-dot"></div>
+          <div class="choice-text"><strong>Divorced</strong></div>
+        </label>
+        <label class="choice-card" onclick="selectRadio(this,'marital_status','widowed'); toggleSpouse('widowed')">
+          <input type="radio" name="marital_status" value="widowed">
+          <div class="choice-dot"></div>
+          <div class="choice-text"><strong>Widowed</strong></div>
+        </label>
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S7 · Spouse (conditional)
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s7">
+    <div class="card">
+      <div class="q-step">Your family</div>
+      <div class="q-title">Tell us about your spouse.</div>
+      <div class="q-hint">Your spouse's information will appear in your will and trust documents. Their full legal name must match their government ID.</div>
+      <div class="row-3">
+        <div class="field"><label>First name</label><input type="text" name="spouse_first" placeholder="Patricia"></div>
+        <div class="field"><label>Middle name</label><input type="text" name="spouse_middle"></div>
+        <div class="field"><label>Last name</label><input type="text" name="spouse_last" placeholder="Smith"></div>
+      </div>
+      <div class="field">
+        <label>Spouse's date of birth</label>
+        <div class="date-picker" id="spouse_dob-picker">
+          <select id="spouse_dob_month" onchange="syncDate('spouse_dob')"><option value="">Month</option></select>
+          <select id="spouse_dob_day" onchange="syncDate('spouse_dob')"><option value="">Day</option></select>
+          <select id="spouse_dob_year" onchange="syncDate('spouse_dob')"><option value="">Year</option></select>
+        </div>
+        <input type="hidden" name="spouse_dob" id="spouse_dob">
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S8 · Children
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s8">
+    <div class="card">
+      <div class="q-step">Your family</div>
+      <div class="q-title">Do you have any children?</div>
+      <div class="q-hint">Include all children — biological, adopted, and stepchildren. If any are under 18, your will can name a guardian for them and your trust can hold their inheritance until they're older.</div>
+      <div class="dyn-list" id="children-list"></div>
+      <button type="button" class="add-btn" onclick="addChild()">+ Add a child</button>
+
+      <div style="margin-top:28px">
+        <div style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px">Other family members</div>
+        <div style="font-size:.875rem;color:var(--muted);margin-bottom:14px;line-height:1.5">Optional — add a spouse or domestic partner (if not already noted above), parents, siblings, or other relatives who may be beneficiaries or backup decision-makers in your plan.</div>
+        <div class="dyn-list" id="family-list"></div>
+        <button type="button" class="add-btn" onclick="addFamilyMember()">+ Add a family member</button>
+      </div>
+
+      <button type="button" class="continue-btn" onclick="go(1)" style="margin-top:20px">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S9 · Assets
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s9">
+    <div class="card">
+      <div class="q-step">Your assets — Real estate</div>
+      <div class="q-title">What real estate do you own?</div>
+      <div class="q-hint">Include any property you own or co-own — your primary residence, rental properties, vacation homes, or vacant land. Your attorney will need addresses and ownership details for the trust schedule and any deed transfers.</div>
+      <div class="dyn-list" id="property-list"></div>
+      <button type="button" class="add-btn" onclick="addProperty()">+ Add a property</button>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S9B · Financial accounts & other assets
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s9b">
+    <div class="card">
+      <div class="q-step">Your assets — Financial</div>
+      <div class="q-title">What financial accounts do you have?</div>
+      <div class="q-hint">Include all bank, investment, and retirement accounts. Add each separately — even multiple accounts at the same institution. Accounts with a named beneficiary (TOD/POD) may pass outside your trust, so your attorney needs to know.</div>
+      <div class="dyn-list" id="accounts-list"></div>
+      <button type="button" class="add-btn" onclick="addAccount()">+ Add an account</button>
+
+      <div style="margin-top:32px">
+        <div class="field"><label>Other valuable assets</label>
+          <textarea name="other_assets" placeholder="e.g. 2022 Toyota Camry, MetLife life insurance, 50% interest in ABC LLC, jewelry, collectibles…"></textarea>
+        </div>
+        <div style="font-size:.85rem;color:var(--muted);margin-top:-14px;margin-bottom:10px;line-height:1.5">Include vehicles, business interests, life insurance policies, valuable personal property, or anything else of significant value.</div>
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S10 · Will — Personal Representative
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s10">
+    <div class="card">
+      <div class="q-step">Your will</div>
+      <div class="q-title">Who should manage your estate after you pass?</div>
+      <div class="q-hint">Think of this person as the 'project manager' for your estate. They'll gather your assets, pay any outstanding debts, file your final tax return, and distribute what's left to your beneficiaries. In Nevada, this role is called the Personal Representative (other states call it 'Executor'). Choose someone organized, trustworthy, and ideally local to Nevada.</div>
+      <div class="field"><label>Full name</label><input type="text" name="pr_name" placeholder="Patricia Smith"></div>
+      <div class="field"><label>Phone</label><input type="tel" name="pr_phone" placeholder="702-555-0000"></div>
+      <div class="field"><label>Address</label><input type="text" name="pr_address" placeholder="123 Main St, Las Vegas, NV"></div>
+      <div class="field"><label>Backup (alternate) Personal Representative</label><input type="text" name="alt_pr_name" placeholder="Full name of alternate"></div>
+      <div class="field"><label>Alternate's address</label><input type="text" name="alt_pr_address"></div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S11 · Will — Beneficiaries
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s11">
+    <div class="card">
+      <div class="q-step">Your will</div>
+      <div class="q-title">Who inherits the rest of your estate?</div>
+      <div class="q-hint">Your residuary estate is everything left after debts and any specific gifts. Set your <strong>primary</strong> beneficiaries first, then your <strong>contingent</strong> beneficiaries — the people who inherit if all primary beneficiaries have already passed.</div>
+
+      <!-- Spouse quick-pick — only shown if married -->
+      <div id="spouse-quickpick" style="display:none; margin-bottom:24px;">
+        <button type="button" class="quickpick-btn" onclick="applySpouseQuickpick()">
+          <span style="font-size:1.1rem">💍</span>
+          <div>
+            <div style="font-weight:700;font-size:.95rem" id="spouse-quickpick-label">Leave 100% to my spouse</div>
+            <div style="font-size:.82rem;color:var(--muted);margin-top:2px">Sets your spouse as sole primary beneficiary — most common choice</div>
+          </div>
+          <span style="margin-left:auto;font-size:.8rem;font-weight:600;color:var(--blue)">Apply →</span>
+        </button>
+      </div>
+
+      <!-- Primary beneficiaries -->
+      <div class="beneficiary-section-label">Primary beneficiaries</div>
+      <div style="font-size:.88rem;color:var(--muted);margin-bottom:14px;line-height:1.5">These people inherit your estate. Shares must add up to 100%.</div>
+      <div class="dyn-list" id="residuary-list"></div>
+      <button type="button" class="add-btn" onclick="addResiduary()">+ Add primary beneficiary</button>
+
+      <!-- Contingent beneficiaries -->
+      <div class="beneficiary-section-label" style="margin-top:32px">Contingent beneficiaries</div>
+      <div style="font-size:.88rem;color:var(--muted);margin-bottom:14px;line-height:1.5">If all primary beneficiaries have predeceased you, your estate passes to these people instead. Shares must also add up to 100%.</div>
+      <div class="dyn-list" id="contingent-list"></div>
+      <button type="button" class="add-btn" onclick="addContingent()">+ Add contingent beneficiary</button>
+
+      <button type="button" class="continue-btn" onclick="go(1)" style="margin-top:28px">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S12 · Will — Specific bequests
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s12">
+    <div class="card">
+      <div class="q-step">Your will</div>
+      <div class="q-title">Any specific gifts to leave to specific people?</div>
+      <div class="q-hint">Specific bequests are individual gifts — a piece of jewelry, a car, a sum of money — that go to a particular person before the rest of the estate is divided. This section is optional.</div>
+      <div class="dyn-list" id="bequest-list"></div>
+      <button type="button" class="add-btn" onclick="addBequest()">+ Add a specific gift</button>
+      <div class="field" style="margin-top:20px"><label>Special instructions for your attorney (optional)</label>
+        <textarea name="will_special" placeholder="Burial wishes, charitable donations, notes about contested property…"></textarea>
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)" style="margin-top:8px">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S13 · Will — Guardian (shown only if minor children)
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s13">
+    <div class="card">
+      <div class="q-step">Your will</div>
+      <div class="q-title">Who should care for your minor children?</div>
+      <div class="q-hint">If both parents pass away while your children are still minors, the court will appoint a guardian. Your will lets you name who that should be — without it, a judge decides. Choose someone whose values align with yours.</div>
+      <div class="field"><label>Guardian's full name</label><input type="text" name="guardian_name" placeholder="Thomas Henderson"></div>
+      <div class="field"><label>Guardian's address</label><input type="text" name="guardian_address"></div>
+      <div class="field"><label>Backup guardian's full name</label><input type="text" name="alt_guardian_name" placeholder="Diane Chen"></div>
+      <div class="field"><label>Backup guardian's address</label><input type="text" name="alt_guardian_address"></div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S14 · Trust
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s14">
+    <div class="card">
+      <div class="q-step">Your living trust</div>
+      <div class="q-title">Who takes over your trust when you can't?</div>
+      <div class="q-hint">You are the Trustee of your own trust while you're alive and well. The Successor Trustee steps in if you become incapacitated or pass away — they'll manage and distribute the trust assets according to your instructions. This is usually a spouse, adult child, or trusted friend.</div>
+      <div class="field"><label>Trust name</label><input type="text" name="trust_name" id="trust_name_input" placeholder="Robert James Smith Revocable Living Trust"></div>
+      <div class="field"><label>Successor trustee — full name</label><input type="text" name="succ_trustee_name" placeholder="Patricia Smith"></div>
+      <div class="field"><label>Successor trustee — phone</label><input type="tel" name="succ_trustee_phone"></div>
+      <div class="field"><label>Successor trustee — address</label><input type="text" name="succ_trustee_address"></div>
+      <div class="field"><label>Alternate successor trustee</label><input type="text" name="alt_succ_trustee_name" placeholder="Michael Smith"></div>
+      <div class="field"><label>Alternate's address</label><input type="text" name="alt_succ_trustee_address"></div>
+      <div class="field">
+        <label>Distribute to minor beneficiaries at age</label>
+        <select name="distribution_age">
+          <option value="18">18</option><option value="21">21</option>
+          <option value="25" selected>25</option><option value="30">30</option><option value="35">35</option>
+        </select>
+      </div>
+      <div class="field"><label>Special provisions (optional)</label>
+        <textarea name="trust_special" placeholder="Spendthrift concerns, conditional distributions, etc."></textarea>
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S15 · POA — Agent
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s15">
+    <div class="card">
+      <div class="q-step">Power of attorney</div>
+      <div class="q-title">Who should handle your finances if you can't?</div>
+      <div class="q-hint">Your agent can pay your bills, manage your bank accounts, sign contracts, and handle real estate transactions on your behalf. This is a position of enormous trust — choose someone responsible and financially savvy. Your agent can only act on your behalf, never for their own benefit.</div>
+      <div class="field"><label>Agent's full name</label><input type="text" name="agent_name" placeholder="Patricia Smith"></div>
+      <div class="field"><label>Agent's phone</label><input type="tel" name="agent_phone"></div>
+      <div class="field"><label>Agent's address</label><input type="text" name="agent_address"></div>
+      <div class="field"><label>Alternate agent's full name</label><input type="text" name="alt_agent_name"></div>
+      <div class="field"><label>Alternate agent's address</label><input type="text" name="alt_agent_address"></div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S16 · POA — Powers + effective date
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s16">
+    <div class="card">
+      <div class="q-step">Power of attorney</div>
+      <div class="q-title">When does this take effect, and what can they do?</div>
+      <div class="q-hint">An 'immediate' POA is active the moment it's signed — useful if you travel frequently or want your agent to be able to help right away. A 'springing' POA only activates if two physicians certify you're incapacitated. Either way, the agent's authority ends at your death.</div>
+
+      <div style="margin-bottom:20px">
+        <div style="font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Takes effect</div>
+        <div class="choices">
+          <label class="choice-card" onclick="selectRadio(this,'poa_effective','immediately')">
+            <input type="radio" name="poa_effective" value="immediately">
+            <div class="choice-dot"></div>
+            <div class="choice-text"><strong>Immediately</strong><small>Active as soon as signed and notarized.</small></div>
+          </label>
+          <label class="choice-card" onclick="selectRadio(this,'poa_effective','springing')">
+            <input type="radio" name="poa_effective" value="springing">
+            <div class="choice-dot"></div>
+            <div class="choice-text"><strong>Only upon incapacity</strong><small>Two physicians must certify you can't manage your affairs.</small></div>
+          </label>
+        </div>
+      </div>
+
+      <div style="font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px">Powers to grant</div>
+      <div style="font-size:.82rem;color:var(--muted);margin-bottom:14px">Select what your agent can handle. Pre-selected options cover most situations — deselect any that don't apply.</div>
+      <div class="choices">
+        <label class="choice-card selected" onclick="toggleCheck(this, event)">
+          <input type="checkbox" name="poa_powers" value="banking" checked>
+          <div class="choice-box"></div>
+          <div class="choice-text"><strong>Banking &amp; financial transactions</strong><small>Access accounts, write checks, pay bills, make transfers. The core power most people need — lets your agent keep the lights on.</small></div>
+        </label>
+        <label class="choice-card selected" onclick="toggleCheck(this, event)">
+          <input type="checkbox" name="poa_powers" value="real_estate" checked>
+          <div class="choice-box"></div>
+          <div class="choice-text"><strong>Real estate</strong><small>Buy, sell, lease, or mortgage property. Essential if you own a home — without it, your agent couldn't pay the mortgage or sell the house on your behalf.</small></div>
+        </label>
+        <label class="choice-card selected" onclick="toggleCheck(this, event)">
+          <input type="checkbox" name="poa_powers" value="investments" checked>
+          <div class="choice-box"></div>
+          <div class="choice-text"><strong>Investment management</strong><small>Manage brokerage accounts, IRAs, and other investment assets. Lets your agent rebalance, sell holdings, or move funds if needed.</small></div>
+        </label>
+        <label class="choice-card selected" onclick="toggleCheck(this, event)">
+          <input type="checkbox" name="poa_powers" value="taxes" checked>
+          <div class="choice-box"></div>
+          <div class="choice-text"><strong>Tax matters</strong><small>File returns, respond to IRS notices, and claim refunds. Without this, your agent can't handle your taxes if you're incapacitated during tax season.</small></div>
+        </label>
+        <label class="choice-card selected" onclick="toggleCheck(this, event)">
+          <input type="checkbox" name="poa_powers" value="legal" checked>
+          <div class="choice-box"></div>
+          <div class="choice-text"><strong>Legal proceedings</strong><small>Hire attorneys, sign legal documents, and handle lawsuits or claims on your behalf. Recommended for most people.</small></div>
+        </label>
+        <label class="choice-card" onclick="toggleCheck(this, event)">
+          <input type="checkbox" name="poa_powers" value="business">
+          <div class="choice-box"></div>
+          <div class="choice-text"><strong>Business operations</strong><small>Run a business you own — sign contracts, manage employees, handle accounts. Only relevant if you own a business; leave unchecked otherwise.</small></div>
+        </label>
+        <label class="choice-card" onclick="toggleCheck(this, event)">
+          <input type="checkbox" name="poa_powers" value="gifts">
+          <div class="choice-box"></div>
+          <div class="choice-text"><strong>Gift giving</strong><small>Allow your agent to give away your assets as gifts. Can be useful for estate tax planning, but carries risk — your agent could reduce your estate. Discuss with your attorney before selecting.</small></div>
+        </label>
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)" style="margin-top:20px">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S17 · Healthcare — Representative
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s17">
+    <div class="card">
+      <div class="q-step">Healthcare directive</div>
+      <div class="q-title">Who should make medical decisions for you?</div>
+      <div class="q-hint">Your healthcare representative can consent to or refuse medical treatment on your behalf when you can't communicate. This is one of the most personal decisions in estate planning — choose someone who knows your values deeply and can handle difficult conversations under pressure.</div>
+      <div class="field"><label>Representative's full name</label><input type="text" name="hc_rep_name" placeholder="Patricia Smith"></div>
+      <div class="field"><label>Representative's phone</label><input type="tel" name="hc_rep_phone"></div>
+      <div class="field"><label>Representative's address</label><input type="text" name="hc_rep_address"></div>
+      <div class="field"><label>Alternate representative's full name</label><input type="text" name="alt_hc_rep_name"></div>
+      <div class="field"><label>Alternate's address</label><input type="text" name="alt_hc_rep_address"></div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S18 · Healthcare — Treatment wishes
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s18">
+    <div class="card">
+      <div class="q-step">Healthcare directive</div>
+      <div class="q-title">What are your wishes if you can't recover?</div>
+      <div class="q-hint">These choices help your representative and doctors understand your values when facing serious medical decisions. There are no right or wrong answers — only what's right for you. You can always change this document while you're healthy.</div>
+
+      <div style="font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;margin-top:4px">Life-sustaining treatment</div>
+      <div class="choices" style="margin-bottom:20px">
+        <label class="choice-card" onclick="selectRadio(this,'life_sustaining','yes')"><input type="radio" name="life_sustaining" value="yes"><div class="choice-dot"></div><div class="choice-text"><strong>Provide all available treatment</strong><small>Do everything possible to keep me alive.</small></div></label>
+        <label class="choice-card selected" onclick="selectRadio(this,'life_sustaining','no')"><input type="radio" name="life_sustaining" value="no" checked><div class="choice-dot"></div><div class="choice-text"><strong>Do not prolong dying</strong><small>Withhold life-sustaining treatment if there's no reasonable hope of recovery.</small></div></label>
+        <label class="choice-card" onclick="selectRadio(this,'life_sustaining','representative')"><input type="radio" name="life_sustaining" value="representative"><div class="choice-dot"></div><div class="choice-text"><strong>Let my representative decide</strong></div></label>
+      </div>
+
+      <div style="font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Tube feeding / IV fluids</div>
+      <div class="choices" style="margin-bottom:20px">
+        <label class="choice-card" onclick="selectRadio(this,'artificial_nutrition','yes')"><input type="radio" name="artificial_nutrition" value="yes"><div class="choice-dot"></div><div class="choice-text"><strong>Yes, provide nutrition</strong></div></label>
+        <label class="choice-card selected" onclick="selectRadio(this,'artificial_nutrition','no')"><input type="radio" name="artificial_nutrition" value="no" checked><div class="choice-dot"></div><div class="choice-text"><strong>No tube feeding if no hope of recovery</strong></div></label>
+        <label class="choice-card" onclick="selectRadio(this,'artificial_nutrition','representative')"><input type="radio" name="artificial_nutrition" value="representative"><div class="choice-dot"></div><div class="choice-text"><strong>Let my representative decide</strong></div></label>
+      </div>
+
+      <div style="font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Pain management</div>
+      <div class="choices">
+        <label class="choice-card selected" onclick="selectRadio(this,'pain_management','comfort_care')"><input type="radio" name="pain_management" value="comfort_care" checked><div class="choice-dot"></div><div class="choice-text"><strong>Maximize comfort</strong><small>Provide full pain relief even if it may hasten death as a secondary effect.</small></div></label>
+        <label class="choice-card" onclick="selectRadio(this,'pain_management','aggressive')"><input type="radio" name="pain_management" value="aggressive"><div class="choice-dot"></div><div class="choice-text"><strong>All possible measures</strong><small>Manage pain while taking every action to prolong life.</small></div></label>
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)" style="margin-top:20px">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S19 · Healthcare — Organ donation
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s19">
+    <div class="card">
+      <div class="q-step">Healthcare directive</div>
+      <div class="q-title">What are your wishes for organ donation?</div>
+      <div class="q-hint">Nevada law allows you to document your organ donation wishes here as part of your healthcare directive, separate from your driver's license designation.</div>
+      <div class="choices" style="margin-bottom:16px">
+        <label class="choice-card selected" onclick="selectRadio(this,'organ_donation','yes'); showOrganSpecifics(false)"><input type="radio" name="organ_donation" value="yes" checked><div class="choice-dot"></div><div class="choice-text"><strong>Yes — any and all organs</strong><small>Donate whatever organs and tissues may help others.</small></div></label>
+        <label class="choice-card" onclick="selectRadio(this,'organ_donation','specific'); showOrganSpecifics(true)"><input type="radio" name="organ_donation" value="specific"><div class="choice-dot"></div><div class="choice-text"><strong>Yes — specific organs only</strong></div></label>
+        <label class="choice-card" onclick="selectRadio(this,'organ_donation','no'); showOrganSpecifics(false)"><input type="radio" name="organ_donation" value="no"><div class="choice-dot"></div><div class="choice-text"><strong>No — I do not consent</strong></div></label>
+      </div>
+      <div id="organ-specifics" class="field" style="display:none">
+        <label>Which organs?</label>
+        <input type="text" name="organ_specifics" placeholder="e.g. heart, kidneys, corneas">
+      </div>
+      <div class="field"><label>Other healthcare wishes (optional)</label>
+        <textarea name="hc_special" placeholder="Personal values, religious beliefs, or specific instructions for your healthcare representative…"></textarea>
+      </div>
+      <button type="button" class="continue-btn" onclick="go(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       S20 · Review & generate
+  ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="s20">
+    <div class="card">
+      <div class="q-step">Almost done</div>
+      <div class="q-title">Review your answers</div>
+      <div class="q-hint">Take a moment to confirm everything looks right before we generate your draft documents.</div>
+      <div id="review-content"></div>
+    </div>
+
+    <div id="result-area" style="display:none; margin-top:16px">
+      <div class="result-box">
+        <h3>✓ Draft documents are ready</h3>
+        <a id="docx-link" href="#" class="dl-btn primary" download>⬇ Download Word Document (.docx)</a>
+        <a id="pdf-link"  href="#" class="dl-btn outline" download>⬇ Download PDF</a>
+      </div>
+    </div>
+
+    <div id="error-area" style="display:none; margin-top:16px">
+      <div class="error-box"><strong>Something went wrong.</strong> <span id="error-detail"></span></div>
+    </div>
+
+    <button type="button" class="continue-btn green" id="generateBtn" onclick="submitForm()" style="margin-top:16px">
+      Generate Draft Documents
+    </button>
+    <p class="disclaimer">These are draft documents for attorney review only. Do not sign without supervision from a licensed Nevada attorney.</p>
+  </div>
+
+  </form><!-- end #intakeForm -->
+</div><!-- end .wrapper -->
+
+<script>
+// ─── Date picker ─────────────────────────────────────────────────────────────
+const MONTHS = ['January','February','March','April','May','June',
+                'July','August','September','October','November','December'];
+
+function buildDatePicker(baseId) {
+  const mSel = document.getElementById(baseId + '_month');
+  const dSel = document.getElementById(baseId + '_day');
+  const ySel = document.getElementById(baseId + '_year');
+  if (!mSel) return;
+
+  // Months
+  MONTHS.forEach((m, i) => {
+    const o = document.createElement('option');
+    o.value = String(i + 1).padStart(2, '0');
+    o.textContent = m;
+    mSel.appendChild(o);
+  });
+
+  // Days
+  for (let d = 1; d <= 31; d++) {
+    const o = document.createElement('option');
+    o.value = String(d).padStart(2, '0');
+    o.textContent = d;
+    dSel.appendChild(o);
+  }
+
+  // Years — oldest first makes scrolling natural for birth years
+  const curY = new Date().getFullYear();
+  for (let y = curY - 18; y >= 1920; y--) {
+    const o = document.createElement('option');
+    o.value = y;
+    o.textContent = y;
+    ySel.appendChild(o);
+  }
+}
+
+function syncDate(baseId) {
+  const m = document.getElementById(baseId + '_month')?.value;
+  const d = document.getElementById(baseId + '_day')?.value;
+  const y = document.getElementById(baseId + '_year')?.value;
+  const hidden = document.getElementById(baseId);
+  if (hidden) hidden.value = (m && d && y) ? `${y}-${m}-${d}` : '';
+}
+
+// Init static pickers on load
+document.addEventListener('DOMContentLoaded', () => {
+  buildDatePicker('dob');
+  buildDatePicker('spouse_dob');
+  buildStepper();
+  updateProgress();
+});
+
+// ─── Screen flow ─────────────────────────────────────────────────────────────
+// Map of screen IDs in order; some are conditional
+const SCREENS = ['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s9b',
+                 's10','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20'];
+const TOTAL = SCREENS.length;
+let cur = 0;
+let goingBack = false;
+
+function isMarried() {
+  return document.querySelector('[name="marital_status"]:checked')?.value === 'married';
+}
+function hasMinors() {
+  return [...document.querySelectorAll('#children-list .dyn-row')].some(r => {
+    const dob = r.querySelector('[name$="[dob]"]')?.value;
+    if (!dob) return false;
+    const [y,m,d] = dob.split('-').map(Number);
+    const today = new Date();
+    const age = today.getFullYear() - y - ((today.getMonth()+1 < m || (today.getMonth()+1 === m && today.getDate() < d)) ? 1 : 0);
+    return age < 18;
+  });
+}
+function wantDoc(name) {
+  return document.querySelector(`[name="${name}"]`)?.checked;
+}
+
+function shouldShow(sid) {
+  if (sid === 's1')  return false; // merged into s0
+  if (sid === 's7')  return isMarried();
+  if (sid === 's10') return wantDoc('doc_will');
+  if (sid === 's11') return wantDoc('doc_will');
+  if (sid === 's12') return wantDoc('doc_will');
+  if (sid === 's13') return wantDoc('doc_will') && hasMinors();
+  if (sid === 's14') return wantDoc('doc_trust');
+  if (sid === 's15') return wantDoc('doc_poa');
+  if (sid === 's16') return wantDoc('doc_poa');
+  if (sid === 's17') return wantDoc('doc_healthcare');
+  if (sid === 's18') return wantDoc('doc_healthcare');
+  if (sid === 's19') return wantDoc('doc_healthcare');
+  return true;
+}
+
+function nextIdx(from, dir) {
+  let i = from + dir;
+  while (i >= 0 && i < SCREENS.length) {
+    if (shouldShow(SCREENS[i])) return i;
+    i += dir;
+  }
+  return -1;
+}
+
+function go(dir) {
+  // Validate required fields in current screen before going forward
+  if (dir > 0) {
+    const screen = document.getElementById(SCREENS[cur]);
+    const inputs = screen.querySelectorAll('input[required], select[required]');
+    let ok = true;
+    inputs.forEach(el => {
+      el.classList.remove('err');
+      if (!el.value.trim()) { el.classList.add('err'); ok = false; }
+    });
+    if (!ok) return;
+  }
+
+  const next = nextIdx(cur, dir);
+  if (next < 0) return;
+
+  const leaving = document.getElementById(SCREENS[cur]);
+  leaving.classList.remove('active');
+
+  cur = next;
+  goingBack = dir < 0;
+
+  const entering = document.getElementById(SCREENS[cur]);
+  entering.classList.remove('going-back');
+  if (goingBack) entering.classList.add('going-back');
+  entering.classList.add('active');
+
+  if (SCREENS[cur] === 's20') buildReview();
+  if (SCREENS[cur] === 's11' && !goingBack) prefillResiduary();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── Stepper ─────────────────────────────────────────────────────────────────
+const STEPS = [
+  { label: 'Get Started',  screens: ['s0','s1'] },
+  { label: 'Personal Info',screens: ['s2','s3','s4','s5'] },
+  { label: 'Family',       screens: ['s6','s7','s8'] },
+  { label: 'Assets',       screens: ['s9','s9b'] },
+  { label: 'Your Wishes',  screens: ['s10','s11','s12','s13','s14','s15','s16','s17','s18','s19'] },
+  { label: 'Review',       screens: ['s20'] },
+];
+
+let maxReached = 0; // furthest screen index visited
+
+function stepIndexForScreen(sid) {
+  return STEPS.findIndex(st => st.screens.includes(sid));
+}
+
+function buildStepper() {
+  const inner = document.getElementById('stepperInner');
+  inner.innerHTML = '';
+  STEPS.forEach((st, si) => {
+    // Connector before each step except first
+    if (si > 0) {
+      const conn = document.createElement('div');
+      conn.className = 'step-connector';
+      conn.id = `conn-${si}`;
+      inner.appendChild(conn);
+    }
+    const item = document.createElement('div');
+    item.className = 'step-item';
+    item.id = `step-${si}`;
+    item.innerHTML = `<div class="step-bubble" id="bubble-${si}">${si + 1}</div><div class="step-label">${st.label}</div>`;
+    item.addEventListener('click', () => jumpToStep(si));
+    inner.appendChild(item);
+  });
+}
+
+function updateProgress() {
+  // Track furthest screen reached
+  if (cur > maxReached) maxReached = cur;
+
+  const curStepIdx = stepIndexForScreen(SCREENS[cur]);
+
+  STEPS.forEach((st, si) => {
+    const item     = document.getElementById(`step-${si}`);
+    const bubble   = document.getElementById(`bubble-${si}`);
+    const conn     = document.getElementById(`conn-${si}`);
+    if (!item) return;
+
+    // Find the last screen index in this step that is actually shown
+    const lastScreenIdx = Math.max(...st.screens.map(sid => SCREENS.indexOf(sid)));
+    const firstScreenIdx = Math.min(...st.screens.map(sid => SCREENS.indexOf(sid)));
+    const isComplete = maxReached > lastScreenIdx;
+    const isActive   = si === curStepIdx;
+    const isReachable = !isActive && (
+      // Can go back to any complete step, or forward only to next unreached
+      isComplete || (si === curStepIdx + 1 && maxReached >= firstScreenIdx)
+    );
+
+    item.className = 'step-item' +
+      (isActive    ? ' active'    : '') +
+      (isComplete  ? ' complete'  : '') +
+      (isReachable ? ' reachable' : '');
+
+    bubble.textContent = isComplete ? '✓' : String(si + 1);
+
+    if (conn) conn.className = 'step-connector' + (isComplete ? ' done' : '');
+  });
+
+  // Scroll active step into view within the stepper
+  const activeItem = document.getElementById(`step-${curStepIdx}`);
+  if (activeItem) activeItem.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+
+  // Back button
+  const back = document.getElementById('backBtn');
+  if (cur === 0) { back.classList.remove('visible'); } else { back.classList.add('visible'); }
+}
+
+function jumpToStep(si) {
+  const st = STEPS[si];
+  const curStepIdx = stepIndexForScreen(SCREENS[cur]);
+  if (si === curStepIdx) return; // already here
+
+  // Find the first visible screen in this step
+  const firstVisible = st.screens.find(sid => {
+    const idx = SCREENS.indexOf(sid);
+    return idx !== -1 && shouldShow(sid);
+  }) || st.screens[0];
+  const targetIdx = SCREENS.indexOf(firstVisible);
+  if (targetIdx < 0) return;
+
+  // Only allow jumping to steps already reached or adjacent
+  const lastScreenIdxOfStep = Math.max(...st.screens.map(s => SCREENS.indexOf(s)));
+  if (maxReached < Math.min(...st.screens.map(s => SCREENS.indexOf(s)))) return;
+
+  const leaving = document.getElementById(SCREENS[cur]);
+  leaving.classList.remove('active');
+  goingBack = targetIdx < cur;
+  cur = targetIdx;
+  const entering = document.getElementById(SCREENS[cur]);
+  entering.classList.remove('going-back');
+  if (goingBack) entering.classList.add('going-back');
+  entering.classList.add('active');
+  if (SCREENS[cur] === 's20') buildReview();
+  if (SCREENS[cur] === 's11' && !goingBack) prefillResiduary();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── Choice card helpers ──────────────────────────────────────────────────────
+function toggleCheck(card, evt) {
+  if (evt) evt.preventDefault(); // prevent label's native double-toggle
+  card.classList.toggle('selected');
+  const cb = card.querySelector('input[type=checkbox]');
+  cb.checked = card.classList.contains('selected');
+}
+
+function selectRadio(card, name, value) {
+  document.querySelectorAll(`[name="${name}"]`).forEach(inp => {
+    inp.closest('.choice-card')?.classList.remove('selected');
+  });
+  card.classList.add('selected');
+  card.querySelector('input[type=radio]').checked = true;
+}
+
+// ─── Pricing constants ───────────────────────────────────────────────────────
+const PRICES     = { doc_will: 299, doc_trust: 599, doc_poa: 149, doc_healthcare: 149 };
+const DOC_NAMES  = ['doc_will','doc_trust','doc_poa','doc_healthcare'];
+const BUNDLE_PRICE = 899;
+
+// ─── Plan price bar (results phase) ─────────────────────────────────────────
+let planSelected = [];
+
+function updatePlanPrice() {
+  const allFour = DOC_NAMES.every(n => planSelected.includes(n));
+  const total   = allFour ? BUNDLE_PRICE : planSelected.reduce((s,n) => s + (PRICES[n]||0), 0);
+  const savings = allFour ? (Object.values(PRICES).reduce((a,b)=>a+b,0) - BUNDLE_PRICE) : null;
+
+  const docLabels = { doc_will:'Will', doc_trust:'Trust', doc_poa:'Power of Attorney', doc_healthcare:'Healthcare Directive' };
+  const docsStr   = planSelected.map(n => docLabels[n]).join(', ') || 'No documents selected';
+
+  document.getElementById('plan-price-bar').innerHTML = `
+    <div class="plan-price-left">
+      <div class="plan-price-label">Your plan</div>
+      <div class="plan-price-docs">${docsStr}</div>
+    </div>
+    <div style="text-align:right">
+      <div class="plan-price-amount">$${total.toLocaleString()}</div>
+      ${savings ? `<div class="plan-price-savings">Bundle savings: −$${savings}</div>` : ''}
+    </div>`;
+}
+
+function toggleCustomizeChip(name) {
+  const chip = document.getElementById('chip-' + name);
+  const card = document.getElementById('rec-card-' + name);
+  const chk  = document.getElementById('chk_' + name.replace('doc_',''));
+  const idx  = planSelected.indexOf(name);
+  if (idx !== -1) {
+    planSelected.splice(idx, 1);
+    chip.classList.add('removed');
+    if (card) card.style.opacity = '0.3';
+    if (chk)  chk.checked = false;
+  } else {
+    planSelected.push(name);
+    chip.classList.remove('removed');
+    if (card) card.style.opacity = '';
+    if (chk)  chk.checked = true;
+  }
+  updatePlanPrice();
+}
+
+// stub — kept so any legacy references don't throw
+function updateCart() {
+  let count = 0, total = 0;
+  DOC_NAMES.forEach(n => {
+    if (document.querySelector(`[name="${n}"]`)?.checked) {
+      count++;
+      total += PRICES[n];
+    }
+  });
+
+  const allFour    = count === 4;
+  const displayPrice = allFour ? BUNDLE_PRICE : total;
+  const banner     = document.getElementById('bundle-banner');
+  const status     = document.getElementById('bundle-status');
+  const priceEl    = document.getElementById('cart-price');
+  const savingsEl  = document.getElementById('cart-savings');
+
+  // Bundle banner state
+  if (allFour) {
+    banner.classList.add('active');
+    status.textContent = '✓ Applied — all four documents selected';
+    status.style.color = 'var(--green)';
+  } else {
+    banner.classList.remove('active');
+    status.textContent = count < 4 ? `Select all four to save $${FULL_PRICE - BUNDLE_PRICE}` : '';
+    status.style.color = 'var(--muted)';
+  }
+
+  // Cart total
+  priceEl.textContent = count > 0 ? '$' + displayPrice.toLocaleString() : '$0';
+  if (allFour) {
+    savingsEl.textContent = `Bundle discount applied — saving $${FULL_PRICE - BUNDLE_PRICE}`;
+    savingsEl.style.display = 'block';
+  } else if (count > 0) {
+    savingsEl.textContent = count + ' document' + (count > 1 ? 's' : '') + ' selected';
+    savingsEl.style.display = 'block';
+  } else {
+    savingsEl.textContent = 'Select at least one document to continue';
+    savingsEl.style.display = 'block';
+    savingsEl.style.color = 'var(--muted)';
+  }
+}
+
+// ─── Recommendation quiz ─────────────────────────────────────────────────────
+const quizAnswers = {};
+let quizRecommended = [];
+
+function quizAnswer(step, answer) {
+  quizAnswers[step] = answer;
+
+  // Animate out current step
+  const cur = document.getElementById('quiz-step-' + step);
+  cur.style.transition = 'opacity .15s';
+  cur.style.opacity = '0';
+
+  setTimeout(() => {
+    cur.style.display = 'none';
+    cur.style.opacity = '';
+
+    if (step < 3) {
+      // Advance progress bar
+      const pct = ((step + 1) / 4) * 100;
+      document.getElementById('quiz-progress-fill').style.width = pct + '%';
+      document.getElementById('quiz-progress-label').textContent = `Question ${step + 2} of 4`;
+      // Hide intro after first answer
+      if (step === 0) document.getElementById('quiz-intro').style.display = 'none';
+      // Show next question
+      document.getElementById('quiz-step-' + (step + 1)).style.display = '';
+    } else {
+      // Done — build results then switch phases
+      document.getElementById('quiz-progress-fill').style.width = '100%';
+      showQuizResults();
+      document.getElementById('quiz-phase').style.display = 'none';
+      document.getElementById('results-phase').style.display = '';
+    }
+  }, 150);
+}
+
+function showQuizResults() {
+  const ownsProperty = quizAnswers[0] === 'yes';
+  const isMarriedQ   = quizAnswers[1] === 'yes';
+  const hasMinorsQ   = quizAnswers[2] === 'yes';
+  const concern      = quizAnswers[3];
+
+  const recs = [];
+
+  // Will — recommended for almost everyone
+  const willReasons = [];
+  if (hasMinorsQ) willReasons.push('You have minor children. Without a will, a court appoints their guardian — not you. A will lets you name the person you trust.');
+  willReasons.push('Without a will, Nevada law decides who gets your property. A will puts that decision in your hands.');
+  willReasons.push('It appoints a Personal Representative — someone you choose — to settle debts, close accounts, and carry out your wishes.');
+  recs.push({ name: 'doc_will', icon: '📜', label: 'Last Will & Testament', why: willReasons });
+
+  // Trust — recommended if property, married, or wants to avoid probate
+  if (ownsProperty || isMarriedQ || concern === 'probate' || concern === 'all') {
+    const trustReasons = [];
+    if (ownsProperty) trustReasons.push('You own real estate. When you die, property must pass through probate — a court-supervised process that is public, slow (often 1–2 years in Nevada), and expensive. A trust transfers your property directly to your heirs, bypassing probate entirely.');
+    if (isMarriedQ) trustReasons.push('You\'re married. A trust means your assets transfer to your spouse the day you die — no court filings, no waiting, no legal fees.');
+    if (concern === 'probate') trustReasons.push('Avoiding probate is your top priority. A living trust is the main legal tool for that — assets inside a trust never go through probate court.');
+    if (concern === 'all') trustReasons.push('A trust handles almost everything at once: it avoids probate, protects your spouse, and keeps your entire estate plan private.');
+    if (!ownsProperty && !isMarriedQ && concern !== 'probate' && concern !== 'all') trustReasons.push('A will becomes a public court record when you die. A trust never does — your assets, your wishes, and your family\'s identities stay completely private.');
+    recs.push({ name: 'doc_trust', icon: '🏛️', label: 'Revocable Living Trust', why: trustReasons });
+  }
+
+  // POA — recommended if married, kids, incapacity concern, or all
+  if (isMarriedQ || hasMinorsQ || concern === 'incapacity' || concern === 'family' || concern === 'all') {
+    const poaReasons = [];
+    if (isMarriedQ) poaReasons.push('You\'re married. Without a POA, even your spouse cannot legally access your separate bank accounts, pay your bills, or file your taxes if you\'re incapacitated — they would need to go to court first. A POA eliminates that barrier.');
+    if (concern === 'incapacity' || concern === 'all') poaReasons.push('You\'re concerned about incapacity. A POA ensures that if you\'re ever hospitalized or mentally unable to manage finances, the person you chose — not a judge — steps in immediately.');
+    if (hasMinorsQ) poaReasons.push('You have children. If something happened to you, a POA keeps your family\'s finances running — mortgage payments, utilities, school costs — without requiring a court proceeding.');
+    if (concern === 'family') poaReasons.push('You want to protect your family. Without a POA, they may be legally powerless to help manage your finances during a crisis, no matter how willing they are.');
+    if (poaReasons.length === 0) poaReasons.push('Without a POA, if you become unable to manage your own finances, even close family need a court order to help. A POA lets someone you trust step in immediately, without the courts.');
+    recs.push({ name: 'doc_poa', icon: '🖊️', label: 'Durable Power of Attorney', why: poaReasons });
+  }
+
+  // Healthcare — recommended for everyone
+  const hcReasons = [];
+  hcReasons.push('Everyone needs this. If you\'re ever unconscious or unable to speak, doctors need written legal instructions — your family\'s best guess isn\'t enough, and hospitals aren\'t required to follow it.');
+  if (isMarriedQ) hcReasons.push('You\'re married. Your spouse has moral authority over your care, but not always legal authority — hospitals can and do require formal documentation before honoring a family member\'s wishes.');
+  else hcReasons.push('Without this, medical staff and courts decide who gets to speak for you. It may not be who you\'d choose.');
+  if (concern === 'family' || concern === 'all') hcReasons.push('You said protecting your family matters most. This document removes the weight of impossible medical decisions from the people you love, at the worst possible moment.');
+  recs.push({ name: 'doc_healthcare', icon: '🏥', label: 'Healthcare Directive', why: hcReasons });
+
+  quizRecommended = recs.map(r => r.name);
+  planSelected    = [...quizRecommended];
+
+  // Headline
+  const allFour = recs.length === 4;
+  document.getElementById('rec-headline').textContent = allFour
+    ? 'We recommend the Complete Estate Plan'
+    : `We recommend ${recs.length} document${recs.length > 1 ? 's' : ''} for your situation`;
+
+  // Doc cards
+  document.getElementById('rec-doc-list').innerHTML = recs.map(r => `
+    <div class="rec-doc-card" id="rec-card-${r.name}">
+      <div class="rec-doc-icon">${r.icon}</div>
+      <div>
+        <div class="rec-doc-name">${r.label}</div>
+        <div class="rec-doc-reasons">${r.why.map(w => `<div class="rec-doc-reason">${w}</div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+
+  // Customize chips
+  const chipLabels = { doc_will:'Will', doc_trust:'Trust', doc_poa:'Power of Attorney', doc_healthcare:'Healthcare Directive' };
+  document.getElementById('customize-chips').innerHTML = recs.map(r => `
+    <button type="button" class="customize-chip" id="chip-${r.name}" onclick="toggleCustomizeChip('${r.name}')">
+      ${r.icon} ${chipLabels[r.name]} <span class="chip-x">✕</span>
+    </button>`).join('');
+
+  // Check hidden checkboxes
+  DOC_NAMES.forEach(n => {
+    const chk = document.getElementById('chk_' + n.replace('doc_',''));
+    if (chk) chk.checked = planSelected.includes(n);
+  });
+
+  updatePlanPrice();
+}
+
+// ─── Conditional helpers ──────────────────────────────────────────────────────
+function toggleSpouse(v) { /* handled by shouldShow */ }
+function showOrganSpecifics(v) {
+  document.getElementById('organ-specifics').style.display = v ? 'block' : 'none';
+}
+
+// ─── Dynamic lists ────────────────────────────────────────────────────────────
+function addChild() {
+  const i = document.querySelectorAll('#children-list .dyn-row').length;
+  const d = document.createElement('div');
+  d.className = 'dyn-row';
+  d.innerHTML = `
+    <button type="button" class="remove" onclick="this.closest('.dyn-row').remove()">✕</button>
+    <div class="row-2" style="margin-bottom:10px">
+      <div class="field" style="margin-bottom:0"><label>Full name</label><input type="text" name="children[${i}][name]" placeholder="Michael Smith"></div>
+      <div class="field" style="margin-bottom:0">
+        <label>Date of birth</label>
+        <div class="date-picker">
+          <select id="children_${i}_dob_month" onchange="syncDate('children_${i}_dob')"><option value="">Month</option></select>
+          <select id="children_${i}_dob_day" onchange="syncDate('children_${i}_dob')"><option value="">Day</option></select>
+          <select id="children_${i}_dob_year" onchange="syncDate('children_${i}_dob')"><option value="">Year</option></select>
+        </div>
+        <input type="hidden" name="children[${i}][dob]" id="children_${i}_dob">
+      </div>
+    </div>`;
+  document.getElementById('children-list').appendChild(d);
+  buildDatePicker(`children_${i}_dob`);
+}
+
+function addFamilyMember() {
+  const i = document.querySelectorAll('#family-list .dyn-row').length;
+  const d = document.createElement('div');
+  d.className = 'dyn-row';
+  d.innerHTML = `
+    <button type="button" class="remove" onclick="this.closest('.dyn-row').remove()">✕</button>
+    <div class="row-2" style="margin-bottom:10px">
+      <div class="field" style="margin-bottom:0"><label>Full name</label><input type="text" name="family[${i}][name]" placeholder="e.g. Robert Smith"></div>
+      <div class="field" style="margin-bottom:0">
+        <label>Relationship</label>
+        <select name="family[${i}][relationship]">
+          <option value="">Select…</option>
+          <option>Spouse</option>
+          <option>Domestic Partner</option>
+          <option>Parent</option>
+          <option>Sibling</option>
+          <option>Grandchild</option>
+          <option>Grandparent</option>
+          <option>Aunt / Uncle</option>
+          <option>Niece / Nephew</option>
+          <option>Other relative</option>
+        </select>
+      </div>
+    </div>`;
+  document.getElementById('family-list').appendChild(d);
+}
+
+// ─── Beneficiary helpers ─────────────────────────────────────────────────────
+
+function getSpouseName() {
+  if (!isMarried()) return null;
+  const first = document.querySelector('[name="spouse_first"]')?.value.trim();
+  const last  = document.querySelector('[name="spouse_last"]')?.value.trim();
+  const name  = [first, last].filter(Boolean).join(' ');
+  return name || null;
+}
+
+function getChildren() {
+  const kids = [];
+  document.querySelectorAll('#children-list .dyn-row').forEach(r => {
+    const name = r.querySelector('[name$="[name]"]')?.value.trim();
+    if (name) kids.push({ name, relationship: 'Child' });
+  });
+  return kids;
+}
+
+function getOtherFamily() {
+  const fam = [];
+  document.querySelectorAll('#family-list .dyn-row').forEach(r => {
+    const name = r.querySelector('[name$="[name]"]')?.value.trim();
+    const rel  = r.querySelector('[name$="[relationship]"]')?.value || 'Family member';
+    if (name) fam.push({ name, relationship: rel });
+  });
+  return fam;
+}
+
+function addBeneficiaryRow(listId, prefix, person, share) {
+  const list = document.getElementById(listId);
+  const i = list.querySelectorAll('.dyn-row').length;
+  const d = document.createElement('div');
+  d.className = 'dyn-row';
+  d.innerHTML = `
+    <button type="button" class="remove" onclick="this.closest('.dyn-row').remove()">✕</button>
+    <div class="row-3">
+      <div class="field" style="margin-bottom:0"><label>Full name</label><input type="text" name="${prefix}[${i}][name]" value="${person?.name ?? ''}"></div>
+      <div class="field" style="margin-bottom:0"><label>Relationship</label><input type="text" name="${prefix}[${i}][relationship]" value="${person?.relationship ?? ''}" placeholder="e.g. Spouse, Child"></div>
+      <div class="field" style="margin-bottom:0"><label>Share %</label><input type="number" name="${prefix}[${i}][percentage]" min="1" max="100" value="${share ?? ''}"></div>
+    </div>`;
+  list.appendChild(d);
+}
+
+function splitEvenly(people, listId, prefix) {
+  const n = people.length;
+  if (n === 0) return;
+  const base = Math.floor(100 / n);
+  const rem  = 100 - base * n;
+  people.forEach((p, idx) => addBeneficiaryRow(listId, prefix, p, base + (idx === 0 ? rem : 0)));
+}
+
+function applySpouseQuickpick() {
+  const spouseName = getSpouseName();
+  if (!spouseName) return;
+  const primaryList = document.getElementById('residuary-list');
+  primaryList.innerHTML = '';
+  addBeneficiaryRow('residuary-list', 'residuary', { name: spouseName, relationship: 'Spouse' }, 100);
+
+  // Auto-fill contingent with children if not already populated
+  const contingentList = document.getElementById('contingent-list');
+  if (contingentList.querySelectorAll('.dyn-row').length === 0) {
+    const children = getChildren();
+    const others   = getOtherFamily().filter(f => f.relationship !== 'Spouse' && f.relationship !== 'Domestic Partner');
+    const contingentPeople = children.length > 0 ? children : others;
+    splitEvenly(contingentPeople, 'contingent-list', 'contingent');
+  }
+}
+
+function prefillResiduary() {
+  const primaryList    = document.getElementById('residuary-list');
+  const contingentList = document.getElementById('contingent-list');
+  const alreadyFilled  = primaryList.querySelectorAll('.dyn-row').length > 0;
+
+  // Show/hide spouse quick-pick
+  const spouseName = getSpouseName();
+  const qp = document.getElementById('spouse-quickpick');
+  if (qp) {
+    qp.style.display = spouseName ? 'block' : 'none';
+    const lbl = document.getElementById('spouse-quickpick-label');
+    if (lbl && spouseName) lbl.textContent = `Leave 100% to ${spouseName}`;
+  }
+
+  if (alreadyFilled) return;
+
+  const children = getChildren();
+  const others   = getOtherFamily();
+
+  if (spouseName) {
+    // Primary: 100% spouse. Contingent: children (or other family)
+    addBeneficiaryRow('residuary-list', 'residuary', { name: spouseName, relationship: 'Spouse' }, 100);
+    const contingentPeople = children.length > 0
+      ? children
+      : others.filter(f => f.relationship !== 'Spouse' && f.relationship !== 'Domestic Partner');
+    splitEvenly(contingentPeople, 'contingent-list', 'contingent');
+  } else {
+    // No spouse — split primary evenly among children + other family
+    const primaryPeople = [...children, ...others];
+    splitEvenly(primaryPeople, 'residuary-list', 'residuary');
+  }
+}
+
+function addResiduary()  { addBeneficiaryRow('residuary-list',  'residuary',  null, null); }
+function addContingent() { addBeneficiaryRow('contingent-list', 'contingent', null, null); }
+
+function addProperty() {
+  const i = document.querySelectorAll('#property-list .dyn-row').length;
+  const d = document.createElement('div');
+  d.className = 'dyn-row';
+  d.innerHTML = `
+    <button type="button" class="remove" onclick="this.closest('.dyn-row').remove()">✕</button>
+    <div class="field" style="margin-bottom:10px"><label>Property address</label><input type="text" name="real_property[${i}][address]" placeholder="123 Main St, Las Vegas, NV 89101"></div>
+    <div class="row-2" style="margin-bottom:0">
+      <div class="field" style="margin-bottom:0">
+        <label>Estimated value</label>
+        <input type="text" name="real_property[${i}][value]" placeholder="e.g. $450,000">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Ownership type</label>
+        <select name="real_property[${i}][ownership]">
+          <option value="" disabled selected>Select…</option>
+          <option value="Sole Ownership">Sole Ownership</option>
+          <option value="Community Property">Community Property</option>
+          <option value="Joint Tenancy">Joint Tenancy</option>
+          <option value="Tenants in Common">Tenants in Common</option>
+        </select>
+      </div>
+    </div>`;
+  document.getElementById('property-list').appendChild(d);
+}
+
+function addAccount() {
+  const i = document.querySelectorAll('#accounts-list .dyn-row').length;
+  const d = document.createElement('div');
+  d.className = 'dyn-row';
+  d.innerHTML = `
+    <button type="button" class="remove" onclick="this.closest('.dyn-row').remove()">✕</button>
+    <div class="row-2" style="margin-bottom:10px">
+      <div class="field" style="margin-bottom:0">
+        <label>Institution</label>
+        <input type="text" name="accounts[${i}][institution]" placeholder="e.g. Chase, Fidelity, Vanguard">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Account type</label>
+        <select name="accounts[${i}][type]">
+          <option value="">Select type…</option>
+          <optgroup label="Bank">
+            <option>Checking</option>
+            <option>Savings</option>
+            <option>Money Market</option>
+            <option>Certificate of Deposit (CD)</option>
+          </optgroup>
+          <optgroup label="Investment">
+            <option>Brokerage / Investment</option>
+            <option>Traditional IRA</option>
+            <option>Roth IRA</option>
+            <option>SEP IRA</option>
+          </optgroup>
+          <optgroup label="Employer retirement">
+            <option>401(k)</option>
+            <option>403(b)</option>
+            <option>457(b)</option>
+            <option>Pension</option>
+          </optgroup>
+          <optgroup label="Other">
+            <option>529 Education Plan</option>
+            <option>HSA</option>
+            <option>Annuity</option>
+            <option>Life Insurance (cash value)</option>
+            <option>Other</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+    <div class="row-2" style="margin-bottom:10px">
+      <div class="field" style="margin-bottom:0">
+        <label>Approximate value</label>
+        <input type="text" name="accounts[${i}][value]" placeholder="e.g. $45,000">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Ownership</label>
+        <select name="accounts[${i}][ownership]">
+          <option value="" disabled selected>Select…</option>
+          <option value="Sole">Sole (my name only)</option>
+          <option value="Joint">Joint with spouse</option>
+          <option value="Joint — Other">Joint with other person</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label>Does this account already have a named beneficiary (TOD / POD)?</label>
+      <select name="accounts[${i}][beneficiary]">
+        <option value="Unknown">Not sure</option>
+        <option value="No">No — no beneficiary named</option>
+        <option value="Yes — Spouse">Yes — spouse is named</option>
+        <option value="Yes — Children">Yes — children are named</option>
+        <option value="Yes — Trust">Yes — trust is named</option>
+        <option value="Yes — Other">Yes — someone else is named</option>
+      </select>
+    </div>`;
+  document.getElementById('accounts-list').appendChild(d);
+}
+
+// addResiduary and addContingent defined above in beneficiary helpers
+
+function addBequest() {
+  const i = document.querySelectorAll('#bequest-list .dyn-row').length;
+  const d = document.createElement('div');
+  d.className = 'dyn-row';
+  d.innerHTML = `
+    <button type="button" class="remove" onclick="this.closest('.dyn-row').remove()">✕</button>
+    <div class="row-3">
+      <div class="field" style="margin-bottom:0"><label>Item</label><input type="text" name="bequests[${i}][item]" placeholder="my gold watch"></div>
+      <div class="field" style="margin-bottom:0"><label>Recipient</label><input type="text" name="bequests[${i}][recipient]"></div>
+      <div class="field" style="margin-bottom:0"><label>Relationship</label><input type="text" name="bequests[${i}][relationship]" placeholder="Son"></div>
+    </div>`;
+  document.getElementById('bequest-list').appendChild(d);
+}
+
+// ─── Auto-fill trust name ─────────────────────────────────────────────────────
+['first_name','last_name'].forEach(n => {
+  document.querySelector(`[name="${n}"]`)?.addEventListener('input', () => {
+    const f = document.querySelector('[name="first_name"]').value.trim();
+    const m = document.querySelector('[name="middle_name"]').value.trim();
+    const l = document.querySelector('[name="last_name"]').value.trim();
+    const full = [f,m,l].filter(Boolean).join(' ');
+    const t = document.getElementById('trust_name_input');
+    if (t && !t.dataset.manual) t.value = full ? `${full} Revocable Living Trust` : '';
+  });
+});
+document.getElementById('trust_name_input')?.addEventListener('input', function(){ this.dataset.manual='1'; });
+
+// ─── Review builder ───────────────────────────────────────────────────────────
+function val(n) { return document.querySelector(`[name="${n}"]`)?.value?.trim() || ''; }
+function checkedRadio(n) { return document.querySelector(`[name="${n}"]:checked`)?.value || ''; }
+
+function buildReview() {
+  const docs = [];
+  if (wantDoc('doc_will')) docs.push('Last Will & Testament');
+  if (wantDoc('doc_trust')) docs.push('Revocable Living Trust');
+  if (wantDoc('doc_poa')) docs.push('Durable Power of Attorney');
+  if (wantDoc('doc_healthcare')) docs.push('Advance Healthcare Directive');
+
+  function row(k, v) {
+    if (!v) return '';
+    return `<div class="review-row"><span class="rk">${k}</span><span class="rv">${v}</span></div>`;
+  }
+  function group(title, rows) {
+    const content = rows.join('');
+    if (!content) return '';
+    return `<div class="review-group"><h4>${title}</h4>${content}</div>`;
+  }
+
+  const children = [...document.querySelectorAll('#children-list .dyn-row')]
+    .map(r => r.querySelector('[name$="[name]"]')?.value).filter(Boolean).join(', ');
+
+  const html = [
+    group('Documents', [row('Selected', docs.join(', '))]),
+    group('Personal Information', [
+      row('Name', [val('first_name'), val('middle_name'), val('last_name')].filter(Boolean).join(' ')),
+      row('Date of birth', val('dob')),
+      row('Address', [val('address'), val('city'), 'NV', val('zip')].filter(Boolean).join(', ')),
+      row('County', val('county')),
+      row('Phone', val('phone')),
+      row('Email', val('email')),
+    ]),
+    group('Family', [
+      row('Marital status', checkedRadio('marital_status')),
+      row('Spouse', [val('spouse_first'), val('spouse_last')].filter(Boolean).join(' ')),
+      row('Children', children),
+    ]),
+    wantDoc('doc_will') ? group('Will', [
+      row('Personal Representative', val('pr_name')),
+      row('Alternate PR', val('alt_pr_name')),
+      row('Guardian', val('guardian_name') || (hasMinors() ? '—' : 'N/A')),
+    ]) : '',
+    wantDoc('doc_trust') ? group('Living Trust', [
+      row('Trust name', val('trust_name')),
+      row('Successor trustee', val('succ_trustee_name')),
+      row('Distribution age', val('distribution_age')),
+    ]) : '',
+    wantDoc('doc_poa') ? group('Power of Attorney', [
+      row('Agent', val('agent_name')),
+      row('Effective', checkedRadio('poa_effective')),
+    ]) : '',
+    wantDoc('doc_healthcare') ? group('Healthcare Directive', [
+      row('Representative', val('hc_rep_name')),
+      row('Life-sustaining treatment', checkedRadio('life_sustaining')),
+      row('Organ donation', checkedRadio('organ_donation')),
+    ]) : '',
+  ].join('');
+
+  document.getElementById('review-content').innerHTML = html;
+}
+
+// ─── Submit ───────────────────────────────────────────────────────────────────
+async function submitForm() {
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.textContent = 'Generating…';
+  document.getElementById('result-area').style.display = 'none';
+  document.getElementById('error-area').style.display = 'none';
+
+  try {
+    const resp = await fetch('/generate', { method: 'POST', body: new FormData(document.getElementById('intakeForm')) });
+    const data = await resp.json();
+    if (!resp.ok || data.error) {
+      document.getElementById('error-area').style.display = 'block';
+      document.getElementById('error-detail').textContent = data.detail || data.error || 'Unknown error.';
+    } else {
+      document.getElementById('result-area').style.display = 'block';
+      if (data.docx) document.getElementById('docx-link').href = data.docx;
+      if (data.pdf)  document.getElementById('pdf-link').href  = data.pdf;
+      if (!data.pdf) document.getElementById('pdf-link').style.display = 'none';
+    }
+  } catch(e) {
+    document.getElementById('error-area').style.display = 'block';
+    document.getElementById('error-detail').textContent = e.message;
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Generate Draft Documents';
+}
+
+// ─── Init handled by DOMContentLoaded ────────────────────────────────────────
+</script>
+</body>
+</html>

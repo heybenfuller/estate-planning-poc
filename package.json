@@ -1,0 +1,9 @@
+{
+  "name": "estate-planning-doc-generator",
+  "version": "1.0.0",
+  "description": "Nevada estate planning document generator",
+  "main": "generate_docs.js",
+  "dependencies": {
+    "docx": "^8.5.0"
+  }
+}
